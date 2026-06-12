@@ -1,0 +1,229 @@
+:root{
+  --bg1:#1b1e2b;      /* deep navy */
+  --bg2:#0f1220;      /* darker navy */
+  --card-bg: rgba(255,255,255,0.1);
+  --border: rgba(255,255,255,0.15);
+  --text:#f9f9f9;
+  --muted:#0c0f2b;
+  --primary:#ff4d4f;  /* red */
+  --accent:#3aa0ff;   /* blue */
+  --shadow: rgba(205, 191, 191, 0.35);
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  color:var(--text);
+  background: radial-gradient(1000px 600px at 10% -10%, #0d0d0e 0%, transparent 60%),
+              radial-gradient(800px 500px at 110% 10%, #0f0f0f 0%, transparent 60%),
+              linear-gradient(160deg, var(--bg1), var(--bg2));
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji";
+  overflow-x:hidden;
+}
+
+/* DNA canvas behind everything */
+#dnaCanvas{
+  position: fixed;
+  inset:0;
+  z-index: 0;
+  filter: blur(0.2px) saturate(1.1);
+  opacity: 0.75;
+}
+
+/* Layering */
+.site-header, .container, .site-footer{ position: relative; z-index: 1; }
+
+/* Header */
+.site-header{
+  padding: 28px 20px 18px;
+  text-align:center;
+}
+.brand{
+  display:flex; gap:12px; align-items:center; justify-content:center;
+}
+.logo{ font-size: 1.8rem; }
+.site-header h1{
+  margin:0; font-size: 1.9rem; letter-spacing: .3px;
+}
+.tagline{ margin:.4rem 0 0; color:var(--muted); }
+
+/* Navigation */
+.nav-links {
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.nav-links a:hover {
+  background: rgba(255,255,255,0.1);
+  color: var(--text);
+}
+/* Style the dropdown options panel */
+select {
+  background-color: #dcdce6;   /* Background of closed select box */
+  color: #ffffff;
+  border: 1px solid #4a90e2;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+/* Style the OPEN dropdown menu (works in most browsers using !important) */
+select option {
+  background-color: #1e1e2f !important;  /* Dark dropdown */
+  color: #ffffff !important;             /* White text */
+}
+
+/* For hover effect on options (limited support) */
+select option:hover,
+select option:checked {
+  background-color: #4a90e2 !important;
+  color: #ffffff !important;
+}
+
+
+/* Main layout */
+.container{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 18px;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 900px){
+  .container{
+    grid-template-columns: 1fr 1fr;
+  }
+  .container > .card:last-of-type{
+    grid-column: 1 / -1;
+  }
+}
+
+/* Card (glassmorphism) */
+.card{
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px var(--shadow);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.card:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px var(--shadow);
+}
+.card h2{ margin: 0 0 12px; }
+
+/* Form */
+label{
+  display:block;
+  font-size: .95rem;
+  margin: 10px 0;
+}
+input, select{
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  outline: none;
+  background: rgba(255,255,255,0.08);
+  color: var(--text);
+}
+input::placeholder{ color:#c8cff9a0; }
+input:focus, select:focus{
+  border-color: #7aa9ff;
+  box-shadow: 0 0 0 3px rgba(58,160,255,.18);
+}
+.help{ color: var(--muted); margin: 8px 0 0; font-size: .9rem; }
+.error{ color: #ffd1d1; margin: 8px 0 0; min-height: 1.2em; }
+
+/* Buttons */
+.actions{ display:flex; gap:10px; margin-top: 10px; flex-wrap: wrap; }
+.btn{
+  appearance: none;
+  border-radius: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  color: var(--text);
+  background: rgba(255,255,255,0.04);
+  cursor: pointer;
+  transition: transform .15s, background .2s, border-color .2s, box-shadow .2s;
+}
+.btn:hover{ transform: translateY(-1px); }
+.btn.primary{
+  background: linear-gradient(135deg, var(--primary), #ff6b6c);
+  border-color: transparent;
+  box-shadow: 0 6px 18px rgba(255,77,79,.35);
+}
+.btn.ghost{ background: rgba(255,255,255,0.06); }
+.btn.export{
+  background: linear-gradient(135deg, var(--accent), #6bc1ff);
+  border-color: transparent;
+  box-shadow: 0 6px 18px rgba(58,160,255,.35);
+}
+
+/* Filters row */
+.filters{
+  display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+}
+.filters input, .filters select{ flex:1 1 180px; }
+.grow{ flex:1 1 auto; }
+
+/* Donor list */
+.list-head{ display:flex; align-items:center; gap:10px; }
+.count-badge{
+  background: linear-gradient(135deg, #ffb3b3, #b3d9ff);
+  color:#2a2a2a;
+  padding: 4px 10px; border-radius: 999px; font-weight: 600; border: 1px solid #ffffff70;
+}
+.donor-grid{
+  display:grid; gap:14px; margin-top: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+.donor-card{
+  border-radius: 14px;
+  padding: 14px;
+  background:
+    radial-gradient(600px 200px at -20% -40%, rgba(255,110,110,0.25), transparent 60%),
+    radial-gradient(600px 200px at 120% -20%, rgba(80,160,255,0.25), transparent 60%),
+    rgba(255,255,255,0.08);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 20px var(--shadow);
+  transition: transform .15s ease;
+}
+.donor-card:hover{ transform: translateY(-3px); }
+.donor-head{
+  display:flex; align-items:baseline; justify-content:space-between; gap:8px;
+}
+.donor-name{ font-weight:700; font-size:1.05rem; }
+.badge{
+  background: linear-gradient(135deg, #ff8484, #ffc1c1);
+  color:#2a2a2a; border-radius:999px; padding: 2px 10px; font-weight:700; border:1px solid #ffffff70;
+}
+.meta{ color: var(--muted); margin: 8px 0; }
+.actions-row{ display:flex; gap:8px; flex-wrap:wrap; margin-top: 8px; }
+.muted{ color: var(--muted); text-align:center; margin-top: 6px; }
+
+/* Footer */
+.site-footer{
+  text-align:center; color: var(--muted);
+  padding: 24px 12px 40px;
+}
+
+/* Make native validation bubbles look nicer on dark background (Chrome/Edge show OK) */
+input:required:invalid, select:required:invalid{
+  /* subtle red border when invalid and touched (handled in JS) */
+}

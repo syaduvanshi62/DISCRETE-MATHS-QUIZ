@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Online Blood Donation</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- SheetJS for Excel export -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.19.3/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+  <div class="brand">
+    <span class="logo">🩸</span>
+    <h1>LifeLink</h1>
+  </div>
+  <p class="tagline">Donate Blood • Save Lives • Be Someone’s Miracle</p>
+
+  <nav class="nav-links">
+    <a href="#">Home</a>
+    <a href="#">Register</a>
+    <a href="#">Find Donors</a>
+    <a href="#">Contact</a>
+  </nav>
+</header>
+
+  <!-- DNA Animated Background -->
+  <canvas id="dnaCanvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="logo">🩸</span>
+      <h1>Online Blood Donation</h1>
+    </div>
+    <p class="tagline">Find donors fast • Save lives</p>
+  </header>
+
+  <main class="container">
+    <!-- Register Card -->
+    <section class="card">
+      <h2>Register as Donor</h2>
+      <form id="donorForm" novalidate>
+        <!-- Full Name -->
+        <label>
+          Full Name*
+          <input type="text" id="name" required minlength="3" maxlength="40"
+                 pattern="[A-Za-z ]+" title="Only letters and spaces, 3–40 characters" />
+        </label>
+
+        <!-- Phone -->
+        <label>
+          Phone (10–15 digits)*
+          <input type="tel" id="phone" required inputmode="numeric"
+                 pattern="\\d{10,15}" maxlength="15"
+                 title="Digits only, 10–15 digits" />
+        </label>
+
+        <!-- Email (optional) -->
+        <label>
+          Email (optional)
+          <input type="email" id="email" maxlength="60"
+                 placeholder="name@example.com" />
+        </label>
+
+        <!-- Blood Group -->
+        <label>
+          Blood Group*
+          <select id="bloodGroup" required>
+            <option value="">Select</option>
+            <option>A+</option><option>A-</option>
+            <option>B+</option><option>B-</option>
+            <option>AB+</option><option>AB-</option>
+            <option>O+</option><option>O-</option>
+          </select>
+        </label>
+
+        <!-- City -->
+        <label>
+          City*
+          <input type="text" id="city" required minlength="2" maxlength="30"
+                 pattern="[A-Za-z ]+" title="Only letters and spaces, 2–30 characters" />
+        </label>
+
+        <!-- Last Donation Date -->
+        <label>
+          Last Donation Date (optional)
+          <input type="date" id="lastDonationDate" />
+        </label>
+
+        <div class="actions">
+          <button class="btn primary" type="submit">➕ Register Donor</button>
+          <button class="btn ghost" type="reset">Reset</button>
+        </div>
+        <p class="help">* Mandatory fields • Future dates are not allowed</p>
+        <p id="formError" class="error" role="alert" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- Search & Export -->
+    <section class="card">
+      <h2>Search Donors</h2>
+      <div class="filters">
+        <input type="text" id="searchQuery" placeholder="Search by name or phone" />
+        <select id="searchBlood">
+          <option value="">All Blood Groups</option>
+          <option>A+</option><option>A-</option>
+          <option>B+</option><option>B-</option>
+          <option>AB+</option><option>AB-</option>
+          <option>O+</option><option>O-</option>
+        </select>
+        <input type="text" id="searchCity" placeholder="City" />
+        <button class="btn" id="clearBtn" type="button">Clear</button>
+        <div class="grow"></div>
+        <button class="btn export" id="exportExcelBtn" type="button">⬇️ Export to Excel</button>
+      </div>
+    </section>
+
+    <!-- List -->
+    <section class="card">
+      <div class="list-head">
+        <h2>Available Donors</h2>
+        <span id="donorCount" class="count-badge">0</span>
+      </div>
+      <div id="donorList" class="donor-grid"></div>
+      <p id="noResults" class="muted" hidden>No donors found. Try different filters.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built with ❤️ — Please keep donor contact details private and use responsibly.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
